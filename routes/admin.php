@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AppSettingsController;
 use App\Http\Controllers\Admin\ApplicationController;
 use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\ParentStudentController;
@@ -16,6 +17,11 @@ Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function (): void {
+        Route::get('settings', [AppSettingsController::class, 'edit'])
+            ->name('settings.edit');
+        Route::put('settings', [AppSettingsController::class, 'update'])
+            ->name('settings.update');
+
         Route::resource('users', UserController::class)
             ->only(['index', 'store', 'update', 'destroy']);
 

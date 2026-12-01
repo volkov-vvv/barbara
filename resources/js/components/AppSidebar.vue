@@ -6,6 +6,7 @@ import {
     Library,
     LineChart,
     ListChecks,
+    Settings,
     Tags,
     Users,
 } from '@lucide/vue';
@@ -23,6 +24,7 @@ import {
 } from '@/components/ui/sidebar';
 import { useAuth } from '@/composables/useAuth';
 import { dashboard } from '@/routes';
+import { edit as adminSettings } from '@/routes/admin/settings';
 import { index as adminThemes } from '@/routes/admin/themes';
 import { index as adminUsers } from '@/routes/admin/users';
 import { index as adminWordSets } from '@/routes/admin/word-sets';
@@ -94,6 +96,11 @@ const mainNavItems = computed<NavItem[]>(() => {
                 title: t('nav.themes'),
                 href: adminThemes(),
                 icon: Tags,
+            },
+            {
+                title: t('nav.settings'),
+                href: adminSettings(),
+                icon: Settings,
             },
         );
     }

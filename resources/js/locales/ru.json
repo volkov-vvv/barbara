@@ -102,6 +102,12 @@
     "ru": "Русский"
   },
   "admin": {
+    "appSettingsTitle": "Настройки",
+    "appSettingsDescription": "Параметры регистрации и поведения платформы.",
+    "registrationSettings": "Регистрация",
+    "registrationSettingsDescription": "Что видит пользователь на форме регистрации.",
+    "allowRegistrationRoleSelection": "Выбор роли при регистрации",
+    "allowRegistrationRoleSelectionHelp": "Если включено, пользователь выбирает «Обучающийся» или «Родитель». Если выключено, все регистрируются как обучающиеся.",
     "usersTitle": "Управление пользователями",
     "usersDescription": "Создавайте аккаунты и назначайте роли: Администратор, Обучающийся или Родитель.",
     "createUser": "Создать пользователя",

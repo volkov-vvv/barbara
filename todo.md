@@ -3,6 +3,23 @@
 
 ## [x] Статус проекта: Этапы 1–4 завершены
 
+### Публичный лендинг
+- [x] Главная: редизайн под обучение английскому (Barbara&Valery)
+- [x] Hero + блоки для ученика/родителя + метод повторений + превью карточки + CTA заявки
+- [x] Шрифты Fraunces/Manrope и визуальная атмосфера лендинга
+- [x] Подключены Tailwind v4 best-practices (skill + rule + /audit)
+- [x] Правило `.cursor/rules/tailwind-v4-guidelines.mdc` (globs для css/vue/html)
+- [x] Отключено always-on правило ofershap (`tailwind-best-practices.mdc`)
+- [x] Главная: редизайн по Tailwind v4 guidelines (mobile-first, @theme токены, без HEX в классах)
+- [x] Подключён Flowbite MCP (`.cursor/mcp.json`) + пакет `flowbite` в CSS (`@plugin`/`@source`)
+- [x] Тема Barbara через Flowbite MCP `generate-theme` (`flowbite-barbara-theme.css`)
+- [x] Главная на Flowbite: navbar, jumbotron, cards, stepper, footer
+- [x] Главная: концепция «Учебный стол» (бренд-hero, без шаблонных карточек)
+- [x] Главная v2: демо-карточка, Эббингауз, наборы-табы, соцдоказательства, CTA регистрация
+- [x] Персонаж Sally (`public/images/sally.png`) на hero и финальном CTA
+- [x] Главная: адресность только для детей (ты, школьные слова, без взрослой аудитории)
+- [x] Регистрация: выбор роли (ученик/родитель), опция в админ-Настройках (по умолчанию вкл)
+
 ### Словарь по умолчанию
 - [x] Флаг `is_default` у системных словарей (один активный)
 - [x] «3 класс» помечен как словарь по умолчанию

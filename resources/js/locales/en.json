@@ -102,6 +102,12 @@
     "ru": "Русский"
   },
   "admin": {
+    "appSettingsTitle": "Settings",
+    "appSettingsDescription": "Registration and platform behavior options.",
+    "registrationSettings": "Registration",
+    "registrationSettingsDescription": "What visitors see on the registration form.",
+    "allowRegistrationRoleSelection": "Role selection on registration",
+    "allowRegistrationRoleSelectionHelp": "When enabled, users choose Learner or Parent. When disabled, everyone registers as a learner.",
     "usersTitle": "User management",
     "usersDescription": "Create accounts and assign Administrator, Learner, or Parent roles.",
     "createUser": "Create user",

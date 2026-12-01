@@ -24,6 +24,7 @@ test('new users can register', function () {
         'email' => 'test@example.com',
         'password' => 'password',
         'password_confirmation' => 'password',
+        'role' => 'student',
     ]);
 
     $this->assertAuthenticated();
@@ -36,5 +37,6 @@ test('new users can register', function () {
         ->and($user->last_name)->toBe('Тестов')
         ->and($user->patronymic)->toBe('Иванович')
         ->and($user->phone)->toBe('+79001112233')
-        ->and($user->name)->toBe('Тестов Иван Иванович');
+        ->and($user->name)->toBe('Тестов Иван Иванович')
+        ->and($user->role->value)->toBe('student');
 });

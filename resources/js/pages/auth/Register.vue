@@ -11,10 +11,12 @@ import { Spinner } from '@/components/ui/spinner';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
 
-const { t } = useI18n();
+const { t, te } = useI18n();
 
 defineProps<{
     passwordRules: string;
+    allowRoleSelection: boolean;
+    roles: string[];
 }>();
 
 defineOptions({
@@ -23,6 +25,12 @@ defineOptions({
         description: 'auth.registerDescription',
     },
 });
+
+function roleLabel(role: string): string {
+    const key = `roles.${role}`;
+
+    return te(key) ? t(key) : role;
+}
 </script>
 
 <template>
@@ -105,12 +113,34 @@ defineOptions({
                 <InputError :message="errors.email" />
             </div>
 
+            <div v-if="allowRoleSelection" class="grid gap-2">
+                <Label for="role">{{ t('common.role') }}</Label>
+                <select
+                    id="role"
+                    name="role"
+                    required
+                    :tabindex="6"
+                    class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+                    data-test="register-role"
+                >
+                    <option
+                        v-for="role in roles"
+                        :key="role"
+                        :value="role"
+                        :selected="role === 'student'"
+                    >
+                        {{ roleLabel(role) }}
+                    </option>
+                </select>
+                <InputError :message="errors.role" />
+            </div>
+
             <div class="grid gap-2">
                 <Label for="password">{{ t('auth.password') }}</Label>
                 <PasswordInput
                     id="password"
                     required
-                    :tabindex="6"
+                    :tabindex="allowRoleSelection ? 7 : 6"
                     autocomplete="new-password"
                     name="password"
                     :placeholder="t('auth.password')"
@@ -126,7 +156,7 @@ defineOptions({
                 <PasswordInput
                     id="password_confirmation"
                     required
-                    :tabindex="7"
+                    :tabindex="allowRoleSelection ? 8 : 7"
                     autocomplete="new-password"
                     name="password_confirmation"
                     :placeholder="t('auth.confirmPassword')"
@@ -139,7 +169,7 @@ defineOptions({
                 type="submit"
                 class="mt-1 w-full"
                 size="lg"
-                :tabindex="8"
+                :tabindex="allowRoleSelection ? 9 : 8"
                 :disabled="processing"
                 data-test="register-user-button"
             >
@@ -155,7 +185,7 @@ defineOptions({
             <TextLink
                 :href="login()"
                 class="text-sky-700 hover:text-sky-800"
-                :tabindex="9"
+                :tabindex="allowRoleSelection ? 10 : 9"
             >
                 {{ t('auth.login') }}
             </TextLink>

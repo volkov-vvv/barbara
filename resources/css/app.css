@@ -1,9 +1,13 @@
 @import 'tailwindcss';
 
 @import 'tw-animate-css';
+@import './flowbite-barbara-theme.css';
+
+@plugin 'flowbite/plugin';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../node_modules/flowbite';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -12,6 +16,17 @@
         Instrument Sans, ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+    --font-display: Fraunces, Georgia, 'Times New Roman', serif;
+    --font-landing: Manrope, ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: #0b1f33;
+    --color-sky: #7eb8d8;
+    --color-sky-soft: #c8dce8;
+    --color-mist: #eaf4fa;
+    --color-paper: #f3f0e8;
+    --color-paper-bright: #f8f5ed;
+    --color-leaf: #2f6b4f;
+    --color-leaf-hover: #275a43;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
