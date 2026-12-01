@@ -148,6 +148,8 @@
     "dictionaryMeta": "{language} · {count} words",
     "dictionaryDetails": "Dictionary details",
     "dictionaryDetailsDescription": "Title and description of the system dictionary",
+    "defaultDictionary": "Default",
+    "defaultDictionaryHint": "New students get a starter pack of 10 cards from this dictionary.",
     "saveDetails": "Save details",
     "batchImport": "Batch import",
     "batchImportHint": "One word per line:",

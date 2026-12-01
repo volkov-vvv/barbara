@@ -32,6 +32,7 @@ type WordSetRow = {
     title: string;
     description: string;
     language_id: number;
+    is_default: boolean;
     language?: Language;
     words_count: number;
 };
@@ -138,7 +139,15 @@ function onDictionaryCreated(): void {
                     class="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"
                 >
                     <div>
-                        <p class="font-medium">{{ wordSet.title }}</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <p class="font-medium">{{ wordSet.title }}</p>
+                            <span
+                                v-if="wordSet.is_default"
+                                class="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                            >
+                                {{ t('admin.defaultDictionary') }}
+                            </span>
+                        </div>
                         <p class="text-sm text-muted-foreground">
                             {{ wordSet.language?.name }} ·
                             {{
@@ -245,6 +254,25 @@ function onDictionaryCreated(): void {
                         />
                         <InputError :message="errors.description" />
                     </div>
+                    <label
+                        class="flex cursor-pointer items-start gap-3 rounded-lg border p-3"
+                    >
+                        <input
+                            type="checkbox"
+                            name="is_default"
+                            value="1"
+                            class="mt-0.5 size-4 shrink-0 rounded border"
+                        />
+                        <span>
+                            <span class="block text-sm font-medium">{{
+                                t('admin.defaultDictionary')
+                            }}</span>
+                            <span class="block text-xs text-muted-foreground">
+                                {{ t('admin.defaultDictionaryHint') }}
+                            </span>
+                        </span>
+                    </label>
+                    <InputError :message="errors.is_default" />
 
                     <DialogFooter class="gap-2 sm:gap-0">
                         <Button

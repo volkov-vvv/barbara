@@ -110,6 +110,7 @@ type WordSet = {
     title: string;
     description: string;
     language_id: number;
+    is_default: boolean;
     language: Language | null;
 };
 
@@ -617,7 +618,15 @@ function destroyWord(word: WordRow): void {
                         count: words.total,
                     })
                 "
-            />
+            >
+                <template v-if="wordSet.is_default" #after-title>
+                    <span
+                        class="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                    >
+                        {{ t('admin.defaultDictionary') }}
+                    </span>
+                </template>
+            </Heading>
             <div class="flex flex-wrap gap-2">
                 <Button variant="outline" @click="openDetails">
                     <Settings2 class="size-4" />
@@ -1165,6 +1174,27 @@ function destroyWord(word: WordRow): void {
                         />
                         <InputError :message="errors.description" />
                     </div>
+                    <input type="hidden" name="is_default" value="0" />
+                    <label
+                        class="flex cursor-pointer items-start gap-3 rounded-lg border p-3"
+                    >
+                        <input
+                            type="checkbox"
+                            name="is_default"
+                            value="1"
+                            class="mt-0.5 size-4 shrink-0 rounded border"
+                            :checked="wordSet.is_default"
+                        />
+                        <span>
+                            <span class="block text-sm font-medium">{{
+                                t('admin.defaultDictionary')
+                            }}</span>
+                            <span class="block text-xs text-muted-foreground">
+                                {{ t('admin.defaultDictionaryHint') }}
+                            </span>
+                        </span>
+                    </label>
+                    <InputError :message="errors.is_default" />
 
                     <DialogFooter class="gap-2 sm:gap-0">
                         <Button

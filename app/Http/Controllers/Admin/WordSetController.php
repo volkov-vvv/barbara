@@ -13,6 +13,7 @@ use App\Http\Requests\Admin\ViewWordSetRequest;
 use App\Models\Theme;
 use App\Models\Word;
 use App\Models\WordSet;
+use App\Services\DefaultDictionaryEnrollmentService;
 use App\Services\PublicDictionaryCache;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
@@ -33,6 +34,7 @@ class WordSetController extends Controller
 {
     public function __construct(
         private readonly PublicDictionaryCache $dictionaryCache,
+        private readonly DefaultDictionaryEnrollmentService $defaultDictionaryEnrollment,
     ) {}
 
     public function index(Request $request): Response
@@ -105,6 +107,7 @@ class WordSetController extends Controller
                 'title' => $wordSet->title,
                 'description' => $wordSet->description,
                 'language_id' => $wordSet->language_id,
+                'is_default' => $wordSet->is_default,
                 'language' => $wordSet->language
                     ? [
                         'id' => $wordSet->language->id,
@@ -287,10 +290,19 @@ class WordSetController extends Controller
 
     public function store(StoreWordSetRequest $request): RedirectResponse
     {
+        $data = $request->validated();
+        $isDefault = (bool) ($data['is_default'] ?? false);
+        unset($data['is_default']);
+
         $wordSet = WordSet::query()->create([
-            ...$request->validated(),
+            ...$data,
             'created_by' => null,
+            'is_default' => false,
         ]);
+
+        if ($isDefault) {
+            $this->defaultDictionaryEnrollment->makeDefault($wordSet);
+        }
 
         $this->dictionaryCache->flush();
 
@@ -303,7 +315,18 @@ class WordSetController extends Controller
     {
         abort_unless($wordSet->created_by === null, 404);
 
-        $wordSet->update($request->validated());
+        $data = $request->validated();
+        $isDefault = (bool) $data['is_default'];
+        unset($data['is_default']);
+
+        $wordSet->update($data);
+
+        if ($isDefault) {
+            $this->defaultDictionaryEnrollment->makeDefault($wordSet);
+        } else {
+            $this->defaultDictionaryEnrollment->clearDefault($wordSet);
+        }
+
         $this->dictionaryCache->flushDictionary($wordSet->id);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Word set updated.')]);

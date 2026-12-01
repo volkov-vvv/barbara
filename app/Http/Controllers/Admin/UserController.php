@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreUserRequest;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\User;
+use App\Services\DefaultDictionaryEnrollmentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -16,6 +17,10 @@ use Inertia\Response;
 
 class UserController extends Controller
 {
+    public function __construct(
+        private readonly DefaultDictionaryEnrollmentService $defaultDictionaryEnrollment,
+    ) {}
+
     public function index(Request $request): Response
     {
         $users = User::query()
@@ -58,6 +63,10 @@ class UserController extends Controller
         $user->save();
         $user->syncRoles([$role->value]);
 
+        if ($role === UserRole::Student) {
+            $this->defaultDictionaryEnrollment->enrollStudent($user);
+        }
+
         Inertia::flash('toast', ['type' => 'success', 'message' => __('User created.')]);
 
         return to_route('admin.users.index');
@@ -68,6 +77,7 @@ class UserController extends Controller
         $data = $request->safe()->except(['avatar', 'remove_avatar', 'password']);
         /** @var UserRole $role */
         $role = $data['role'] instanceof UserRole ? $data['role'] : UserRole::from($data['role']);
+        $wasStudent = $user->role === UserRole::Student;
 
         $user->fill([
             'first_name' => $data['first_name'],
@@ -94,6 +104,10 @@ class UserController extends Controller
 
         $user->save();
         $user->syncRoles([$role->value]);
+
+        if ($role === UserRole::Student && ! $wasStudent) {
+            $this->defaultDictionaryEnrollment->enrollStudent($user);
+        }
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('User updated.')]);
 

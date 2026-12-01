@@ -148,6 +148,8 @@
     "dictionaryMeta": "{language} · {count} слов",
     "dictionaryDetails": "Параметры словаря",
     "dictionaryDetailsDescription": "Название и описание системного словаря",
+    "defaultDictionary": "По умолчанию",
+    "defaultDictionaryHint": "Новые студенты получают начальный пакет из 10 карточек этого словаря.",
     "saveDetails": "Сохранить",
     "batchImport": "Пакетный импорт",
     "batchImportHint": "Одно слово на строку:",

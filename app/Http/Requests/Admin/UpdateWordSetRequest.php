@@ -23,6 +23,14 @@ class UpdateWordSetRequest extends FormRequest
             'language_id' => ['required', 'integer', 'exists:languages,id'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
+            'is_default' => ['required', 'boolean'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'is_default' => $this->boolean('is_default'),
+        ]);
     }
 }

@@ -8,6 +8,7 @@ use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
 use App\Enums\UserRole;
 use App\Models\User;
+use App\Services\DefaultDictionaryEnrollmentService;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
@@ -38,6 +39,8 @@ class CreateNewUser implements CreatesNewUsers
         ]);
 
         $user->assignRole(UserRole::Student->value);
+
+        app(DefaultDictionaryEnrollmentService::class)->enrollStudent($user);
 
         return $user;
     }
